@@ -160,6 +160,7 @@ html[lang=ar] .chip{margin:0 0 4px 4px}
 .hide{display:none!important}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.video-card.deep{outline:3px solid var(--accent);outline-offset:6px;border-radius:14px}
 </style>
 </head>
 <body>
@@ -298,37 +299,45 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <p class="vids-sub"><span class="en">Short motion concepts made with AI from our own test images, with a music bed. Every brand and product in them is fictional: they show the style, not client work.</span><span class="ar">مقاطع قصيرة اتعملت بالذكاء الاصطناعي من صور تجريبية خاصة بينا، ومعاها موسيقى. أي برند أو منتج فيها خيالي: المقاطع بتبين الأسلوب، ومش شغل عملاء.</span></p>
     <div class="videos">
       <!-- EDIT: each figure is one sample video; files are in the videos/ folder -->
-      <figure class="video-card">
+      <figure class="video-card" id="s-perfume">
         <video src="videos/perfume.mp4" poster="videos/perfume.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Perfume ad concept</span><span class="ar">فكرة إعلان عطر</span><br><span class="chip">8s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-jewellery">
         <video src="videos/jewellery.mp4" poster="videos/jewellery.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Jewellery ad concept</span><span class="ar">فكرة إعلان مجوهرات</span><br><span class="chip">8s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-coffee">
         <video src="videos/coffee.mp4" poster="videos/coffee.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Coffee ad concept</span><span class="ar">فكرة إعلان قهوة</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-chocolate">
         <video src="videos/chocolate.mp4" poster="videos/chocolate.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Chocolate ad concept</span><span class="ar">فكرة إعلان شوكولاتة</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-sneakers">
         <video src="videos/sneakers.mp4" poster="videos/sneakers.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Sneaker ad concept</span><span class="ar">فكرة إعلان حذاء رياضي</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-skincare">
         <video src="videos/skincare.mp4" poster="videos/skincare.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Skincare ad concept</span><span class="ar">فكرة إعلان عناية بالبشرة</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-furniture">
         <video src="videos/furniture.mp4" poster="videos/furniture.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Furniture ad concept</span><span class="ar">فكرة إعلان أثاث</span><br><span class="chip">8s</span><span class="chip">9:16</span></figcaption>
       </figure>
-      <figure class="video-card">
+      <figure class="video-card" id="s-food">
         <video src="videos/food.mp4" poster="videos/food.jpg" controls muted loop playsinline preload="metadata"></video>
         <figcaption><span class="en">Food ad concept</span><span class="ar">فكرة إعلان أكل</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
+      </figure>
+      <figure class="video-card" id="s-estate">
+        <video src="videos/estate.mp4" poster="videos/estate.jpg" controls muted loop playsinline preload="metadata"></video>
+        <figcaption><span class="en">Real estate ad concept</span><span class="ar">فكرة إعلان عقاري</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
+      </figure>
+      <figure class="video-card" id="s-clinic">
+        <video src="videos/clinic.mp4" poster="videos/clinic.jpg" controls muted loop playsinline preload="metadata"></video>
+        <figcaption><span class="en">Clinic ad concept</span><span class="ar">فكرة إعلان عيادة</span><br><span class="chip">10s</span><span class="chip">9:16</span></figcaption>
       </figure>
     </div>
   </div>
@@ -507,6 +516,16 @@ var SETTINGS = {
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){c.textContent=t})}
     else{c.textContent=t}
   });
+})();
+</script>
+<script>
+(function(){
+  var m={perfume:'s-perfume',jewellery:'s-jewellery',jewelry:'s-jewellery',coffee:'s-coffee',chocolate:'s-chocolate',sneakers:'s-sneakers',shoes:'s-sneakers',skincare:'s-skincare',beauty:'s-skincare',clinic:'s-clinic',dental:'s-clinic',furniture:'s-furniture',home:'s-furniture',food:'s-food',gifts:'s-food',estate:'s-estate',realestate:'s-estate',property:'s-estate'};
+  var q=new URLSearchParams(location.search).get('s');
+  if(!q)return;
+  var el=document.getElementById(m[q.toLowerCase()]||'samples');
+  if(!el)return;
+  setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('deep');},500);
 })();
 </script>
 </body>
