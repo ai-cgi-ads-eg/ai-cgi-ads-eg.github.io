@@ -120,7 +120,8 @@
   .prod .ph{position:relative; aspect-ratio:1/1; background:#f4f2ea; overflow:hidden}
   .prod .ph img{width:100%; height:100%; object-fit:cover; display:block}
   .prod .ph.txt{display:grid; place-items:center; background:linear-gradient(160deg,#f4f9ec,#e7f2d8)}
-  .prod .ph.txt span{font-size:40px; font-weight:800; color:#a9cd77; line-height:1}
+  .prod .ph.txt .ico{color:#8fbf5f; opacity:.95}
+  .prod .ph.txt .ico svg{width:38px; height:38px}
   .prod .pbody{padding:9px 11px 11px; display:flex; flex-direction:column; gap:6px; flex:1}
   .prod h3{margin:0; font-size:13.5px; font-weight:700; line-height:1.35}
   .prod .unit{font-size:11px; color:var(--muted)}
@@ -518,7 +519,7 @@ function renderGrid(){
     const img = IMG[p.n];
     const media = img
       ? `<div class="ph"><img src="${img}" alt="${p.n}" loading="lazy" decoding="async" width="300" height="300"></div>`
-      : `<div class="ph txt"><span>${p.n.trim().charAt(0)}</span></div>`;
+      : `<div class="ph txt"><span class="ico">${SVG[p.c] || SVG.veg}</span></div>`;
     return `<article class="prod">
       ${media}
       <div class="pbody">
