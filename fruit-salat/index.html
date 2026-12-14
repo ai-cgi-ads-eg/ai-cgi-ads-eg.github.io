@@ -309,6 +309,12 @@
     body{padding-bottom:24px}
     .toolbar{top:63px}
   }
+
+  /* welcome video */
+  .wcard{position:relative; display:grid; place-items:center; background:radial-gradient(120% 90% at 50% 0%, #12824a 0%, #0b3b25 70%, #072318 100%); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); min-height:300px}
+  .wvideo{display:block; width:100%; max-width:400px; aspect-ratio:9/16; object-fit:cover; background:transparent}
+  .wbtn{position:absolute; inset-inline:0; bottom:16px; margin-inline:auto; width:max-content; border:0; border-radius:999px; padding:11px 20px; font:inherit; font-size:13.5px; font-weight:800; background:#fff; color:var(--green); box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer}
+  .wbtn:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -375,6 +381,14 @@
     </div>
   </section>
 
+
+  <section id="welcome" aria-label="فيديو ترحيبي">
+    <div class="head"><div><h2>أهلاً بيكم 👋</h2><p>ترحيب سريع من فريق فروت سلاط — ١٠ ثواني</p></div></div>
+    <div class="wcard">
+      <video class="wvideo" id="welcomeVideo" playsinline loop preload="none" aria-label="فيديو ترحيبي من فروت سلاط"></video>
+      <button type="button" class="wbtn" id="welcomePlay">▶ شغّل الفيديو بالصوت</button>
+    </div>
+  </section>
   <section id="about">
     <div class="head"><div><h2>من نحن</h2><p>فروت سلاط — خضار وفاكهة في بني سويف</p></div></div>
     <div class="about">
@@ -978,5 +992,36 @@ document.querySelectorAll("[data-subscribe]").forEach(el => el.addEventListener(
 }));
 
 </script>
+
+<script>
+(function(){
+  var v=document.getElementById('welcomeVideo'), b=document.getElementById('welcomePlay');
+  if(!v||!b) return;
+  var files=['wv-1.js','wv-2.js','wv-3.js','wv-4.js'], loaded=false, loading=false;
+  function boot(){
+    if(loaded||loading) return; loading=true; b.textContent='بنجهّز الفيديو…';
+    var i=0;
+    (function next(){
+      if(i>=files.length){
+        loaded=true;
+        v.src='data:video/mp4;base64,'+window.__WV;
+        v.load();
+        v.play().catch(function(){});
+        b.textContent='❚❚ إيقاف';
+        return;
+      }
+      var s=document.createElement('script');
+      s.src=files[i++];
+      s.onload=next;
+      s.onerror=function(){ loading=false; b.textContent='الفيديو مش راضي يفتح — جرّب تحديث الصفحة'; };
+      document.head.appendChild(s);
+    })();
+  }
+  b.addEventListener('click',function(){
+    if(!loaded){ boot(); return; }
+    if(v.paused){ v.play(); b.textContent='❚❚ إيقاف'; } else { v.pause(); b.textContent='▶ شغّل الفيديو بالصوت'; }
+  });
+})();
+</script>
 </body>
-</html>
+  </html>
