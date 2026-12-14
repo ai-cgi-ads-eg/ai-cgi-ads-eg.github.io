@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فروت سلاط — خضار وفاكهة طازة توصلك لباب البيت | بني سويف</title>
+<meta name="description" content="فروت سلاط بني سويف: خضار وفاكهة نمرة ١، خضار متوضبة ومقطعة، توصيل لكل بني سويف بـ ٢٥ جنيه. اطلب على واتساب 01212782800.">
+<meta name="theme-color" content="#0e6b3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230e6b3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0e6b3d; --green-2:#0a5230; --green-3:#12824a;
+    --lime:#8ed44b; --lime-soft:#eaf7dd;
+    --cream:#fbfaf4; --card:#ffffff;
+    --ink:#12261b; --muted:#5f6f65; --line:#e6e9e2;
+    --amber:#e08a12; --amber-soft:#fff4e0;
+    --shadow:0 8px 24px rgba(16,52,33,.08);
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Cairo','Noto Color Emoji',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(74px + env(safe-area-inset-bottom));
+  }
+  img{max-width:100%; display:block}
+  button{font-family:inherit; cursor:pointer; border:0; background:none; color:inherit}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:min(1120px,100% - 28px); margin-inline:auto}
+
+  /* demo strip */
+  .demo{background:var(--green-2); color:#dff3e5; font-size:11.5px; text-align:center; padding:6px 12px; letter-spacing:.2px}
+  .demo b{color:#fff; font-weight:700}
+
+  /* header */
+  .top{position:sticky; top:0; z-index:40; background:rgba(251,250,244,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  .top-in{display:flex; align-items:center; gap:10px; padding:9px 0}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand img{width:42px; height:42px; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .brand b{display:block; font-size:17px; line-height:1.2; font-weight:800}
+  .brand span{display:block; font-size:11.5px; color:var(--muted); line-height:1.3}
+  .top-actions{margin-inline-start:auto; display:flex; align-items:center; gap:8px}
+  .icon-btn{position:relative; width:44px; height:44px; border-radius:14px; background:var(--lime-soft); border:1px solid #d9e9cb; color:var(--green-2); display:grid; place-items:center}
+  .pill{display:inline-flex; align-items:center; gap:6px; background:var(--green); color:#fff; padding:10px 14px; border-radius:14px; font-weight:700; font-size:13px}
+  .count[hidden]{display:none}
+  .count{position:absolute; top:-5px; inset-inline-start:-5px; min-width:20px; height:20px; border-radius:10px; background:var(--amber); color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center; padding:0 5px}
+
+  /* hero */
+  .hero{position:relative; margin-top:14px; border-radius:24px; overflow:hidden; box-shadow:var(--shadow)}
+  .hero img.bg{width:100%; height:100%; object-fit:cover; position:absolute; inset:0}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,40,24,.35) 0%,rgba(6,40,24,.78) 62%,rgba(6,40,24,.94) 100%)}
+  .hero-in{position:relative; z-index:2; padding:26px 20px 22px; color:#fff; min-height:330px; display:flex; flex-direction:column; justify-content:flex-end; gap:14px}
+  .kicker{display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:600; width:fit-content}
+  .hero h1{margin:0; font-size:clamp(24px,7vw,40px); line-height:1.25; font-weight:800}
+  .hero h1 em{font-style:normal; color:var(--lime)}
+  .hero p{margin:0; font-size:14.5px; color:#e6f2ea; max-width:44ch}
+  .hero-cta{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:6px}
+  .hero-cta .btn{font-size:13.5px; padding:13px 8px; white-space:nowrap}
+  .ic{flex:0 0 auto}
+  .oico{display:inline-grid; place-items:center; vertical-align:-3px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 18px; border-radius:14px; font-weight:800; font-size:14px}
+  .btn-wa{background:#25d366; color:#07301a}
+  .btn-ghost{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.34)}
+  .btn-green{background:var(--green); color:#fff}
+  .btn-outline{background:#fff; color:var(--green); border:1.5px solid var(--green)}
+
+  /* facts */
+  .facts{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px}
+  .fact{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 13px; display:flex; gap:10px; align-items:flex-start}
+  .fact i{font-style:normal; font-size:19px; line-height:1.4}
+  .fact b{display:block; font-size:13.5px; font-weight:800}
+  .fact span{display:block; font-size:11.5px; color:var(--muted)}
+
+  /* section head */
+  section{margin-top:26px; scroll-margin-top:72px}
+  .head{display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:12px}
+  .head h2{margin:0; font-size:20px; font-weight:800}
+  .head p{margin:2px 0 0; font-size:12.5px; color:var(--muted)}
+  .head a{font-size:12.5px; font-weight:700; color:var(--green); white-space:nowrap}
+
+  /* categories */
+  .cats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  .cat{position:relative; isolation:isolate; border-radius:18px; padding:16px 14px; background:var(--card); border:1px solid var(--line); text-align:start; overflow:hidden}
+  .cat i{font-style:normal; font-size:26px; display:block; margin-bottom:6px}
+  .cat b{display:block; font-size:14.5px; font-weight:800}
+  .cat span{display:block; font-size:11.5px; color:var(--muted)}
+  .cat::after{content:""; z-index:-1; position:absolute; inset-inline-start:-30px; bottom:-30px; width:90px; height:90px; border-radius:50%; background:var(--lime-soft)}
+  .cat.alt::after{background:var(--amber-soft)}
+
+  /* offers */
+  .offers{background:linear-gradient(135deg,#fff8ea,#fff); border:1px solid #f3e2c4; border-radius:22px; padding:16px}
+  .offers .tag{display:inline-flex; gap:6px; align-items:center; background:var(--amber); color:#fff; font-size:11.5px; font-weight:800; padding:5px 11px; border-radius:999px}
+  .offers h2{margin:8px 0 2px; font-size:19px}
+  .offers p.note{margin:0 0 12px; font-size:12.5px; color:#7a5c22}
+  .offer-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:9px}
+  .offer{background:#fff; border:1px dashed #ecd9b6; border-radius:14px; padding:11px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .offer b{font-size:13.5px}
+  .offer .price{font-weight:800; color:var(--amber); font-size:15px; white-space:nowrap}
+
+  /* shop toolbar */
+  .toolbar{position:sticky; top:61px; z-index:30; background:var(--cream); padding:8px 0 10px; margin-inline:-14px; padding-inline:14px}
+  .search{display:flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 13px}
+  .search input{flex:1; border:0; outline:0; font-family:inherit; font-size:14px; background:transparent; color:var(--ink)}
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap; padding:9px 14px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:13px; font-weight:700; color:#3f5048}
+  .chip.on{background:var(--green); border-color:var(--green); color:#fff}
+
+  /* products */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  .prod{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 1px 2px rgba(16,52,33,.04)}
+  .prod .top-row{display:flex; align-items:center; gap:9px}
+  .prod .emoji{width:42px; height:42px; border-radius:13px; background:var(--lime-soft); display:grid; place-items:center; color:var(--green); flex:0 0 auto}
+  .prod h3{margin:0; font-size:13.5px; font-weight:700; line-height:1.35}
+  .prod .unit{font-size:11px; color:var(--muted)}
+  .prod .pfoot{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto}
+  .price-tag{font-weight:800; font-size:15.5px; color:var(--green)}
+  .price-tag small{font-weight:600; font-size:10.5px; color:var(--muted)}
+  .add{width:34px; height:34px; border-radius:11px; background:var(--green); color:#fff; font-size:19px; font-weight:700; display:grid; place-items:center; line-height:1}
+  .add.in{background:var(--lime); color:#123}
+  .bulk{font-size:10.5px; color:var(--amber); font-weight:700; background:var(--amber-soft); border-radius:8px; padding:2px 7px; width:fit-content}
+  .empty{grid-column:1/-1; text-align:center; color:var(--muted); padding:26px 10px; font-size:13.5px}
+
+  /* delivery */
+  .deliv{display:grid; gap:10px}
+  .zone{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:15px}
+  .zone .row{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .zone b{font-size:15px}
+  .zone .fee{font-size:20px; font-weight:800; color:var(--green)}
+  .zone p{margin:6px 0 0; font-size:12.5px; color:var(--muted)}
+  .steps{display:grid; gap:9px; margin-top:10px}
+  .step{display:flex; gap:10px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px}
+  .step .num{width:26px; height:26px; border-radius:9px; background:var(--green); color:#fff; font-size:13px; font-weight:800; display:grid; place-items:center; flex:0 0 auto}
+  .step b{display:block; font-size:13.5px}
+  .step span{font-size:12px; color:var(--muted)}
+
+  /* branches + contact */
+  .branch{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:15px; display:flex; gap:12px}
+  .branch .pin{width:38px; height:38px; border-radius:12px; background:var(--lime-soft); display:grid; place-items:center; font-size:18px; flex:0 0 auto}
+  .branch b{display:block; font-size:14.5px}
+  .branch span{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .contact-card{margin-top:12px; background:linear-gradient(160deg,var(--green),var(--green-2)); color:#fff; border-radius:22px; padding:20px; text-align:center}
+  .contact-card h2{margin:0 0 4px; font-size:20px}
+  .contact-card p{margin:0 0 14px; font-size:13px; color:#d7ebdd}
+  .phone{display:inline-flex; align-items:center; gap:8px; font-size:22px; font-weight:800; letter-spacing:.5px; margin-bottom:12px}
+  .contact-cta{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+
+  footer{margin:26px 0 10px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:11.5px; line-height:1.9}
+  footer b{color:var(--ink)}
+
+  /* bottom nav */
+  .bottom{position:fixed; inset-inline:0; bottom:0; z-index:60; background:rgba(255,255,255,.97); backdrop-filter:blur(12px); border-top:1px solid var(--line); padding:7px 6px calc(7px + env(safe-area-inset-bottom)); display:grid; grid-template-columns:repeat(4,1fr); gap:2px}
+  .bottom button, .bottom a{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10.5px; font-weight:700; color:#6b7a71; padding:5px 0; position:relative}
+  .bottom .ico{font-size:19px; line-height:1}
+  .bottom .active{color:var(--green)}
+  .bottom .badge{position:absolute; top:-2px; inset-inline-start:calc(50% + 4px); min-width:17px; height:17px; border-radius:9px; background:var(--amber); color:#fff; font-size:10px; font-weight:800; display:grid; place-items:center; padding:0 4px}
+
+  /* cart sheet */
+  .backdrop{position:fixed; inset:0; background:rgba(8,26,17,.5); opacity:0; pointer-events:none; transition:.2s; z-index:70}
+  .backdrop.on{opacity:1; pointer-events:auto}
+  .sheet{position:fixed; inset-inline:0; bottom:0; z-index:80; background:var(--cream); border-radius:22px 22px 0 0; transform:translateY(102%); transition:transform .26s ease; max-height:88vh; display:flex; flex-direction:column}
+  .sheet.on{transform:translateY(0)}
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px; border-bottom:1px solid var(--line)}
+  .sheet-head b{font-size:16px}
+  .sheet-body{overflow:auto; padding:12px 16px; display:grid; gap:9px}
+  .ci{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:9px 11px}
+  .ci .emoji{width:34px; height:34px; border-radius:10px; background:var(--lime-soft); display:grid; place-items:center; color:var(--green)}
+  .ci .nm{flex:1; min-width:0; font-size:13px; font-weight:700}
+  .ci .nm span{display:block; font-size:11px; color:var(--muted); font-weight:600}
+  .qty{display:flex; align-items:center; gap:7px}
+  .qty button{width:26px; height:26px; border-radius:8px; background:#eef2ec; font-size:15px; font-weight:800; color:var(--green); display:grid; place-items:center}
+  .qty b{font-size:13px; min-width:16px; text-align:center}
+  .sheet-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff}
+  .zones{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px}
+  .zbtn{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:9px 8px; font-size:12px; font-weight:700; text-align:center; color:#3f5048}
+  .zbtn.on{border-color:var(--green); background:var(--lime-soft); color:var(--green-2)}
+  .sum{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:3px}
+  .sum.total{font-size:16px; font-weight:800; color:var(--ink); margin:6px 0 10px}
+  .sheet-foot .btn{width:100%}
+  .cart-empty{text-align:center; color:var(--muted); padding:26px 10px; font-size:13.5px}
+
+  @media (min-width:640px){
+    .facts{grid-template-columns:repeat(4,1fr)}
+    .cats{grid-template-columns:repeat(4,1fr)}
+    .offer-grid{grid-template-columns:repeat(4,1fr)}
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .deliv{grid-template-columns:1fr 1fr}
+    .hero-in{min-height:400px; padding:34px 30px 28px}
+  }
+  @media (min-width:900px){
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .bottom{display:none}
+    body{padding-bottom:24px}
+    .toolbar{top:63px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">نسخة تجريبية للمعاينة — بيانات المحل من قوائمه المنشورة على الإنترنت · <b>آخر قائمة أسعار: ١٥ نوفمبر ٢٠٢٦</b></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42"><rect width="48" height="48" rx="13" fill="#0e6b3d"/><path d="M33 10c-11 1-19 8-19 18 0 3 .8 5.6 2.2 7.7l3-3c-.8-1.5-1.2-3-1.2-4.7 0-7 6-12 15-13.3z" fill="#8ed44b"/><path d="M16 36c1.6-4.6 4.6-8.3 9-11" stroke="#cfeeda" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+      <div><b>فروت سلاط</b><span>خضار وفاكهة · بني سويف</span></div>
+    </a>
+    <div class="top-actions">
+      <a class="pill" href="https://wa.me/201212782800" target="_blank" rel="noopener"><span class="waico"></span>اطلب</a>
+      <button class="icon-btn" id="cartTop" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.5 10.4a2 2 0 0 0 2 1.5h7.1a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="19.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.3" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg><span class="count" id="countTop" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="home" style="margin-top:14px">
+    <div class="hero">
+      <img class="bg" src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1200&q=70&auto=format&fit=crop" alt="خضار وفاكهة طازة">
+      <div class="hero-in">
+        <span class="kicker">⭐ شعارنا ٥ نجوم: جودة · أمانة · نظافة · حسن معاملة · ثقة</span>
+        <h1>خضار وفاكهة <em>نمرة ١</em><br>كأنك منقيها بنفسك</h1>
+        <p>بنختار لك الواحدة بالواحدة، وبنوضّبها ونقطّعها قبل ما توصلك. توصيل لكل بني سويف بـ ٢٥ جنيه.</p>
+        <div class="hero-cta">
+          <a class="btn btn-wa" href="https://wa.me/201212782800?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%81%D8%B1%D9%88%D8%AA%20%D8%B3%D9%84%D8%A7%D8%B7" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg> اطلب واتساب</a>
+          <a class="btn btn-ghost" href="#shop">شوف القائمة</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><i>🛵</i><div><b>توصيل ٢٥ جنيه</b><span>لأي مكان داخل بني سويف</span></div></div>
+      <div class="fact"><i>🏠</i><div><b>فرعين</b><span>الشرطة العسكرية + الوكالة</span></div></div>
+      <div class="fact"><i>👥</i><div><b>+١٠٠ ألف متابع</b><span>على صفحة المحل</span></div></div>
+      <div class="fact"><i>🔪</i><div><b>متوضّب ومقطّع</b><span>كوسة، ملوخية، بطاطس…</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div><h2>تسوّق حسب القسم</h2><p>اختار القسم وابدأ تحط في السلة</p></div></div>
+    <div class="cats">
+      <button class="cat" data-go="fruit"><i>🍓</i><b>فواكه</b><span>محلي ومستورد</span></button>
+      <button class="cat" data-go="veg"><i>🥬</i><b>خضروات</b><span>طازة كل يوم</span></button>
+      <button class="cat" data-go="prep"><i>🔪</i><b>خضار متوضّب</b><span>مقطّع وجاهز للطبخ</span></button>
+      <button class="cat alt" data-go="offers"><i>🔥</i><b>عروض اليوم</b><span>تصفيات آخر اليوم</span></button>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="head">
+      <div><h2>قائمة الأسعار</h2><p id="listMeta">—</p></div>
+      <a href="https://wa.me/201212782800" target="_blank" rel="noopener">اسأل عن المتاح</a>
+    </div>
+    <div class="toolbar">
+      <div class="search">🔍<input id="q" type="search" placeholder="دوّر على صنف… مثال: طماطم، مانجا" aria-label="بحث"></div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-cat="all">الكل</button>
+        <button class="chip" data-cat="fruit">فواكه</button>
+        <button class="chip" data-cat="veg">خضروات</button>
+        <button class="chip" data-cat="prep">خضار متوضّب</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="offers">
+    <div class="offers">
+      <span class="tag">🔥 تصفيات آخر اليوم</span>
+      <h2>فرز بـ ٥ جنيه</h2>
+      <p class="note">متاح في فرع الوكالة والدليفري — كمية محدودة على آخر اليوم.</p>
+      <div class="offer-grid" id="offerGrid"></div>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="head"><div><h2>التوصيل</h2><p>بنوصّل لكل بني سويف، والخدمة ثابتة</p></div></div>
+    <div class="deliv">
+      <div class="zone">
+        <div class="row"><b>داخل بني سويف</b><span class="fee">٢٥ ج</span></div>
+        <p>أي مكان داخل المدينة — دليفري لحد باب البيت.</p>
+      </div>
+      <div class="zone">
+        <div class="row"><b>شرق النيل</b><span class="fee">٣٥ ج</span></div>
+        <p>خدمة التوصيل لأي مكان في شرق النيل.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="num">١</span><div><b>اختار من القائمة</b><span>حط الأصناف في السلة وحدّد الكميات.</span></div></div>
+      <div class="step"><span class="num">٢</span><div><b>ابعت الطلب على واتساب</b><span>السلة بتتجمّع في رسالة واحدة على رقم المحل.</span></div></div>
+      <div class="step"><span class="num">٣</span><div><b>بنأكد الطلب والسعر</b><span>بنراجع معاك المتاح والأسعار قبل الخروج للتوصيل.</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="head"><div><h2>الفروع</h2><p>شرفنا في المحل وشوف الجودة بنفسك</p></div></div>
+    <div class="deliv">
+      <div class="branch">
+        <span class="pin">📍</span>
+        <div><b>الفرع الأول</b><span>عبد السلام عارف — أمام باب الشرطة العسكرية</span></div>
+      </div>
+      <div class="branch">
+        <span class="pin">📍</span>
+        <div><b>الفرع التاني</b><span>الوكالة — شارع عبد السلام عارف، أمام نادي الشباب وشرطة الآثار</span></div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h2>اطلب دلوقتي</h2>
+      <p>رقم واحد للتوصيل والواتساب — خدمة العملاء من الصبح لبالليل.</p>
+      <a class="phone" href="tel:01212782800">📞 01212782800</a>
+      <div class="contact-cta">
+        <a class="btn btn-wa" href="https://wa.me/201212782800" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn btn-ghost" href="tel:01212782800">اتصال</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>فروت سلاط</b> — خضار وفاكهة، بني سويف · رقم التوصيل 01212782800<br>
+    الأسعار المعروضة من قائمة أسعار نشرها المحل يوم <b>١٥ نوفمبر ٢٠٢٦</b>، والمحل بينشر قائمة جديدة كل يوم، فالسعر النهائي بيتأكد وقت الطلب.<br>
+    <span style="color:#8a9a90">صفحة تجريبية (ديمو) أُعدّت من بيانات منشورة علنًا — صور المنتجات للعرض فقط.</span>
+  </footer>
+</main>
+
+<nav class="bottom">
+  <a href="#home" class="active"><span class="ico">🏠</span>الرئيسية</a>
+  <a href="#shop"><span class="ico">🧺</span>المتجر</a>
+  <button id="cartBottom"><span class="ico"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.5 10.4a2 2 0 0 0 2 1.5h7.1a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="19.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.3" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>السلة<span class="badge" id="countBottom" hidden>0</span></button>
+  <a href="#contact"><span class="ico">📞</span>اتصل</a>
+</nav>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" aria-label="سلة الطلب">
+  <div class="sheet-head"><b>سلة الطلب</b><button id="closeSheet" style="font-size:20px">✕</button></div>
+  <div class="sheet-body" id="cartBody"></div>
+  <div class="sheet-foot">
+    <div class="zones">
+      <button class="zbtn on" data-zone="25">داخل بني سويف · ٢٥ ج</button>
+      <button class="zbtn" data-zone="35">شرق النيل · ٣٥ ج</button>
+    </div>
+    <div class="sum"><span>الإجمالي</span><span id="subtotal">٠ ج</span></div>
+    <div class="sum"><span>التوصيل</span><span id="feeLine">٢٥ ج</span></div>
+    <div class="sum total"><span>المطلوب</span><span id="total">٢٥ ج</span></div>
+    <a class="btn btn-wa" id="waBtn" href="https://wa.me/201212782800" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg> ابعت الطلب على واتساب</a>
+  </div>
+</aside>
+
+<script>
+const SVG = {
+  fruit:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="6.5"/><path d="M12 8c0-2.2 1.6-3.8 3.8-3.8C15.8 6.4 14.2 8 12 8z" fill="currentColor" stroke="none"/></svg>',
+  veg:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C10 5 5 10 5 16c0 2 .8 3.6 2 4.7"/><path d="M20 4c1 9-3 15-9 15-1.6 0-3-.6-4-1.6C8 11 13 5 20 4z"/></svg>',
+  prep:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><path d="M7 17V9a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v8"/><path d="M10 17v-4h4v4"/></svg>',
+  offer:'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 2c.6 3.4-1.6 4.6-2.8 6.2C8.6 10.4 7 12 7 14.6 7 18 9.8 21 13 21s6-2.6 6-6c0-4.6-3.4-6.6-6-13z"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.5 10.4a2 2 0 0 0 2 1.5h7.1a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="19.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.3" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>'
+};
+const WA = "201212782800";
+const PRICE_DATE = "١٥ نوفمبر ٢٠٢٦";
+
+const PRODUCTS = [
+  // ===== فواكه =====
+  {n:"بلح الواحات", p:90, u:"كيلو", c:"fruit", e:"🌴"},
+  {n:"بلح زغلول", p:30, u:"كيلو", c:"fruit", e:"🌴"},
+  {n:"بلح سماني", p:20, u:"كيلو", c:"fruit", e:"🌴"},
+  {n:"بلح أسود", p:30, u:"كيلو", c:"fruit", e:"🌴"},
+  {n:"تين الوادي", p:30, u:"كيلو", c:"fruit", e:"🫐"},
+  {n:"تمر مجدول سعودي", p:160, u:"علبة نص كيلو", c:"fruit", e:"🌴"},
+  {n:"تمر القصيم السعودي درجة أولى", p:100, u:"علبة نص كيلو", c:"fruit", e:"🌴"},
+  {n:"دراجون فروت قلب أحمر", p:260, u:"كيلو", c:"fruit", e:"🍈"},
+  {n:"جوز هند", p:80, u:"الواحدة", c:"fruit", e:"🥥"},
+  {n:"أناناس شجر جامبو", p:230, u:"الواحدة", c:"fruit", e:"🍍"},
+  {n:"مانجا كيت", p:50, u:"كيلو", c:"fruit", e:"🥭", b:"٥ ك بـ ٢٢٥ ج"},
+  {n:"جوافة", p:20, u:"كيلو", c:"fruit", e:"🍐", b:"٣ ك بـ ٥٠ ج"},
+  {n:"برقوق إيطالي", p:90, u:"كيلو", c:"fruit", e:"🍑"},
+  {n:"برقوق أصفر", p:90, u:"كيلو", c:"fruit", e:"🍑"},
+  {n:"عنب أحمر كريمسون", p:60, u:"كيلو", c:"fruit", e:"🍇"},
+  {n:"كانتلوب مطروح", p:20, u:"كيلو", c:"fruit", e:"🍈"},
+  {n:"شهد منجاوي", p:22, u:"كيلو", c:"fruit", e:"🍈"},
+  {n:"رمان أسيوطي فاخر", p:50, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"رمان", p:40, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"باباظ", p:30, u:"كيلو", c:"fruit", e:"🥭"},
+  {n:"كاكا فاخر", p:30, u:"كيلو", c:"fruit", e:"🍊", b:"٤ ك بـ ١٠٠ ج"},
+  {n:"برتقال بصرة بحري", p:20, u:"كيلو", c:"fruit", e:"🍊"},
+  {n:"يوسفي عرايشي", p:20, u:"كيلو", c:"fruit", e:"🍊"},
+  {n:"جريب فروت", p:30, u:"كيلو", c:"fruit", e:"🍊"},
+  {n:"أفوكادو لبناني", p:200, u:"كيلو", c:"fruit", e:"🥑"},
+  {n:"كمثرى أفريقي", p:200, u:"كيلو", c:"fruit", e:"🍐"},
+  {n:"كيوي جامبو", p:150, u:"كيلو", c:"fruit", e:"🥝"},
+  {n:"موز بلدي", p:30, u:"كيلو", c:"fruit", e:"🍌"},
+  {n:"تفاح أحمر كاستوريا", p:80, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"تفاح أحمر سكري", p:80, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"تفاح سوري أصفر / أحمر", p:80, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"تفاح أصفر ميلندا", p:80, u:"كيلو", c:"fruit", e:"🍏"},
+  {n:"تفاح أحمر لبناني", p:60, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"تفاح سكري فاخر", p:100, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"تفاح أصفر أمريكاني", p:120, u:"كيلو", c:"fruit", e:"🍏"},
+  {n:"تفاح أحمر أمريكاني", p:120, u:"كيلو", c:"fruit", e:"🍎"},
+  {n:"تفاح أخضر جرين", p:140, u:"كيلو", c:"fruit", e:"🍏"},
+
+  // ===== خضروات =====
+  {n:"طماطم الممتازة", p:22, u:"كيلو", c:"veg", e:"🍅", b:"٥ ك بـ ١٠٠ ج"},
+  {n:"طماطم طبخ", p:10, u:"كيلو", c:"veg", e:"🍅"},
+  {n:"بطاطس تايسون", p:26, u:"كيلو", c:"veg", e:"🥔"},
+  {n:"بصل أصفر", p:26, u:"كيلو", c:"veg", e:"🧅"},
+  {n:"بصل أحمر", p:26, u:"كيلو", c:"veg", e:"🧅"},
+  {n:"بصل أخضر", p:5, u:"الربطة", c:"veg", e:"🧅"},
+  {n:"جزر", p:18, u:"كيلو", c:"veg", e:"🥕"},
+  {n:"كوسة", p:20, u:"كيلو", c:"veg", e:"🥒"},
+  {n:"خيار بلدي", p:25, u:"كيلو", c:"veg", e:"🥒"},
+  {n:"خيار صوب", p:30, u:"كيلو", c:"veg", e:"🥒"},
+  {n:"باذنجان رومي", p:10, u:"كيلو", c:"veg", e:"🍆"},
+  {n:"بادنجان أبيض", p:16, u:"كيلو", c:"veg", e:"🍆"},
+  {n:"باذنجان عروس", p:16, u:"كيلو", c:"veg", e:"🍆"},
+  {n:"فلفل رومي", p:16, u:"كيلو", c:"veg", e:"🫑"},
+  {n:"فلفل ألوان", p:40, u:"كيلو", c:"veg", e:"🫑"},
+  {n:"ملوخية بلدي", p:20, u:"كيلو", c:"veg", e:"🌿"},
+  {n:"سبانخ بالخضرة", p:25, u:"كيلو", c:"veg", e:"🥬"},
+  {n:"فاصوليا", p:25, u:"كيلو", c:"veg", e:"🫘"},
+  {n:"بسلة", p:55, u:"كيلو", c:"veg", e:"🫛"},
+  {n:"بروكلي", p:30, u:"كيلو", c:"veg", e:"🥦"},
+  {n:"قرنبيط", p:30, u:"الواحدة", c:"veg", e:"🥦"},
+  {n:"قرع عسلي", p:30, u:"كيلو", c:"veg", e:"🎃"},
+  {n:"قلقاس بالسلق", p:32, u:"كيلو", c:"veg", e:"🥔"},
+  {n:"بنجر", p:20, u:"كيلو", c:"veg", e:"🍠"},
+  {n:"بطاطا حمرا", p:15, u:"كيلو", c:"veg", e:"🍠"},
+  {n:"بطاطا بيضا", p:15, u:"كيلو", c:"veg", e:"🍠"},
+  {n:"ذرة سكري", p:45, u:"الطبق", c:"veg", e:"🌽"},
+  {n:"توم مقشر", p:70, u:"كيلو صافي", c:"veg", e:"🧄"},
+  {n:"جنزبيل فريش", p:220, u:"كيلو", c:"veg", e:"🫚"},
+  {n:"شطة بارد", p:12, u:"كيلو", c:"veg", e:"🌶️"},
+  {n:"شطة حار", p:12, u:"كيلو", c:"veg", e:"🌶️"},
+  {n:"كرنب أبيض سلطة", p:30, u:"الواحدة", c:"veg", e:"🥬"},
+  {n:"كرنب أحمر سلطة", p:30, u:"الواحدة", c:"veg", e:"🥬"},
+  {n:"كرنب حشو", p:35, u:"الواحدة", c:"veg", e:"🥬"},
+  {n:"خس كابتشا", p:15, u:"الواحدة", c:"veg", e:"🥬"},
+  {n:"خس بلدي", p:10, u:"الواحدة", c:"veg", e:"🥬"},
+  {n:"كرفس", p:10, u:"يبدأ من", c:"veg", e:"🌿"},
+  {n:"ليمون بلدي", p:25, u:"كيلو", c:"veg", e:"🍋"},
+  {n:"مشروم", p:50, u:"طبق مغلف", c:"veg", e:"🍄"},
+  {n:"ورق عنب", p:30, u:"كيس فاكيوم ربع كيلو", c:"veg", e:"🍃"},
+  {n:"برطمان ورق عنب", p:50, u:"البرطمان", c:"veg", e:"🍃"},
+  {n:"نعناع و جرجير", p:2, u:"الربطة", c:"veg", e:"🌿"},
+  {n:"شبت وكسبرة وبقدونس", p:3, u:"الربطة", c:"veg", e:"🌿"},
+
+  // ===== خضار متوضّب =====
+  {n:"كرنب متوضّب بالخضرة", p:50, u:"كيلو صافي", c:"prep", e:"🥬"},
+  {n:"كوسة مقورة أو حلقات", p:26, u:"كيلو", c:"prep", e:"🥒"},
+  {n:"كيس خضرة موضّب", p:10, u:"كيس", c:"prep", e:"🥬"},
+  {n:"فلفل رومي حشو مقور", p:22, u:"كيلو", c:"prep", e:"🫑"},
+  {n:"بادنجان أسود مقور حشو", p:22, u:"كيلو", c:"prep", e:"🍆"},
+  {n:"بادنجان أبيض مقور", p:22, u:"كيلو", c:"prep", e:"🍆"},
+  {n:"ملوخية مقرطفة", p:26, u:"كيلو", c:"prep", e:"🌿"},
+  {n:"بطاطس مقورة", p:30, u:"كيلو", c:"prep", e:"🥔"},
+  {n:"شوربة خضروات مشكلة", p:30, u:"كيلو", c:"prep", e:"🥣"},
+  {n:"بسلة مفصصة سادة", p:60, u:"كيلو", c:"prep", e:"🫛"},
+  {n:"بسلة مفصصة بالجزر", p:70, u:"كيلو", c:"prep", e:"🫛"},
+  {n:"فاصوليا خضراء موضّبة", p:30, u:"كيلو", c:"prep", e:"🫘"},
+  {n:"سبانخ موضّبة بالخضرة", p:30, u:"كيلو", c:"prep", e:"🥬"},
+  {n:"قرع عسلي موضّب", p:36, u:"الطبق", c:"prep", e:"🎃"},
+  {n:"قلقاس موضّب بالخضرة", p:40, u:"كيلو", c:"prep", e:"🥔"}
+];
+
+const OFFERS = [
+  {n:"بادنجان فرز بأنواعه", p:5, e:"🍆"},
+  {n:"خيار فرز", p:5, e:"🥒"},
+  {n:"فلفل رومي فرز", p:5, e:"🫑"},
+  {n:"كوسة فرز", p:5, e:"🥒"}
+];
+
+// ---------- state ----------
+let cart = {};
+let zone = 25;
+let activeCat = "all";
+let query = "";
+try { const s = localStorage.getItem("fs_cart"); if (s) cart = JSON.parse(s); } catch(e){}
+try { const z = localStorage.getItem("fs_zone"); if (z) zone = Number(z) || 25; } catch(e){}
+
+const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const money = n => ar(n) + " ج";
+
+const grid = document.getElementById("grid");
+const cartBody = document.getElementById("cartBody");
+
+function save(){ try { localStorage.setItem("fs_cart", JSON.stringify(cart)); localStorage.setItem("fs_zone", String(zone)); } catch(e){} }
+
+function catName(c){ return c==="fruit" ? "فواكه" : c==="veg" ? "خضروات" : "خضار متوضّب"; }
+
+function renderGrid(){
+  const list = PRODUCTS.filter(p =>
+    (activeCat === "all" || p.c === activeCat) &&
+    (query === "" || p.n.includes(query))
+  );
+  document.getElementById("listMeta").textContent =
+    ar(list.length) + " صنف · أسعار " + PRICE_DATE;
+
+  if (!list.length){
+    grid.innerHTML = '<div class="empty">مفيش صنف بالاسم ده في القائمة.<br>جرّب كلمة تانية أو كلّمنا على واتساب.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(p => {
+    const q = cart[p.n] || 0;
+    return `<article class="prod">
+      <div class="top-row">
+        <span class="emoji">${SVG[p.c]}</span>
+        <div><h3>${p.n}</h3><span class="unit">${p.u}</span></div>
+      </div>
+      ${p.b ? `<span class="bulk">${p.b}</span>` : ""}
+      <div class="pfoot">
+        <span class="price-tag">${ar(p.p)} <small>ج / ${p.u}</small></span>
+        <button class="add ${q ? "in" : ""}" data-add="${p.n}" aria-label="أضف ${p.n}">${q ? ar(q) : "+"}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+
+function renderCart(){
+  const items = Object.keys(cart).filter(n => cart[n] > 0);
+  const count = cartCount();
+  ["countTop","countBottom"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = ar(count);
+    el.hidden = count === 0;
+  });
+
+  if (!items.length){
+    cartBody.innerHTML = '<div class="cart-empty">السلة فاضية.<br>اختار من القائمة فوق وابدأ الطلب.</div>';
+  } else {
+    cartBody.innerHTML = items.map(n => {
+      const p = PRODUCTS.find(x => x.n === n) || OFFERS.find(x => x.n === n) || {n, p:0, u:"", e:"🧺"};
+      return `<div class="ci">
+        <span class="emoji">${SVG[p.c] || SVG.veg}</span>
+        <div class="nm">${n}<span>${ar(p.p)} ج / ${p.u} · ${ar(p.p*cart[n])} ج</span></div>
+        <div class="qty">
+          <button data-inc="${n}">+</button><b>${ar(cart[n])}</b><button data-dec="${n}">−</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  const sub = items.reduce((sum, n) => {
+    const p = PRODUCTS.find(x => x.n === n) || OFFERS.find(x => x.n === n);
+    return sum + (p ? p.p * cart[n] : 0);
+  }, 0);
+
+  document.getElementById("subtotal").textContent = money(sub);
+  document.getElementById("feeLine").textContent = money(zone);
+  document.getElementById("total").textContent = money(sub + zone);
+
+  const lines = items.map(n => {
+    const p = PRODUCTS.find(x => x.n === n) || OFFERS.find(x => x.n === n) || {p:0,u:""};
+    return `• ${n} × ${cart[n]} ${p.u} = ${p.p * cart[n]} ج`;
+  });
+  const msg = [
+    "طلب من صفحة فروت سلاط (نسخة تجريبية)",
+    ...lines,
+    "—————",
+    `الإجمالي: ${sub} ج`,
+    `التوصيل (${zone === 25 ? "داخل بني سويف" : "شرق النيل"}): ${zone} ج`,
+    `المطلوب: ${sub + zone} ج`
+  ].join("\n");
+
+  document.getElementById("waBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  document.querySelectorAll(".zbtn").forEach(b => b.classList.toggle("on", Number(b.dataset.zone) === zone));
+  save();
+}
+
+// ---------- events ----------
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-add]");
+  if (!b) return;
+  const n = b.dataset.add;
+  cart[n] = (cart[n] || 0) + 1;
+  renderGrid(); renderCart();
+});
+
+cartBody.addEventListener("click", e => {
+  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+  if (inc){ cart[inc.dataset.inc]++; }
+  if (dec){
+    const n = dec.dataset.dec;
+    cart[n] = (cart[n] || 0) - 1;
+    if (cart[n] <= 0) delete cart[n];
+  }
+  renderGrid(); renderCart();
+});
+
+document.getElementById("chips").addEventListener("click", e => {
+  const c = e.target.closest("[data-cat]");
+  if (!c) return;
+  activeCat = c.dataset.cat;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+  renderGrid();
+});
+
+document.querySelectorAll(".cat").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const c = btn.dataset.go;
+    if (c === "offers"){ document.getElementById("offers").scrollIntoView({behavior:"smooth"}); return; }
+    activeCat = c;
+    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.cat === c));
+    renderGrid();
+    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+document.getElementById("q").addEventListener("input", e => {
+  query = e.target.value.trim();
+  renderGrid();
+});
+
+document.querySelectorAll(".zbtn").forEach(b => b.addEventListener("click", () => {
+  zone = Number(b.dataset.zone);
+  renderCart();
+}));
+
+const sheet = document.getElementById("sheet"), backdrop = document.getElementById("backdrop");
+function openCart(){ sheet.classList.add("on"); backdrop.classList.add("on"); }
+function closeCart(){ sheet.classList.remove("on"); backdrop.classList.remove("on"); }
+["cartTop","cartBottom"].forEach(id => document.getElementById(id).addEventListener("click", openCart));
+document.getElementById("closeSheet").addEventListener("click", closeCart);
+backdrop.addEventListener("click", closeCart);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
+
+// offers cards add straight to cart
+document.getElementById("offerGrid").innerHTML = OFFERS.map(o => `
+  <button class="offer" data-offer="${o.n}">
+    <b><span class="oico">${SVG.offer}</span> ${o.n}</b>
+    <span class="price">${ar(o.p)} ج</span>
+  </button>`).join("");
+document.getElementById("offerGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-offer]");
+  if (!b) return;
+  const n = b.dataset.offer;
+  cart[n] = (cart[n] || 0) + 1;
+  renderGrid(); renderCart(); openCart();
+});
+
+renderGrid(); renderCart();
+</script>
+</body>
+</html>
