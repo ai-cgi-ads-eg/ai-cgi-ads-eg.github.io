@@ -34,8 +34,9 @@
   .wrap{width:min(1120px,100% - 28px); margin-inline:auto}
 
   /* demo strip */
-  .demo{background:var(--green-2); color:#dff3e5; font-size:11.5px; text-align:center; padding:6px 12px; letter-spacing:.2px}
-  .demo b{color:#fff; font-weight:700}
+  .demo{background:#8a4b0f; color:#fff3e2; font-size:11.5px; text-align:center; padding:7px 12px; line-height:1.65}
+  .demo b{color:#fff; font-weight:800}
+  .demo .dsub{display:block; color:#f6dcbb; font-size:10.5px; margin-top:1px}
 
   /* header */
   .top{position:sticky; top:0; z-index:40; background:rgba(251,250,244,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
@@ -114,6 +115,10 @@
   .chip{white-space:nowrap; padding:9px 14px; border-radius:999px; background:#fff; border:1px solid var(--line); font-size:13px; font-weight:700; color:#3f5048}
   .chip.on{background:var(--green); border-color:var(--green); color:#fff}
 
+  /* image note */
+  .imgnote{margin:0 0 10px; font-size:11.5px; color:#7a5c22; background:#fff8ea; border:1px solid #f0e0c2; border-radius:10px; padding:7px 10px; display:flex; gap:6px; align-items:flex-start; line-height:1.55}
+  .imgnote svg{flex:0 0 auto; margin-top:1px}
+
   /* products */
   .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
   .prod{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:0; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(16,52,33,.05)}
@@ -167,6 +172,19 @@
   .bottom .active{color:var(--green)}
   .bottom .badge{position:absolute; top:-2px; inset-inline-start:calc(50% + 4px); min-width:17px; height:17px; border-radius:9px; background:var(--amber); color:#fff; font-size:10px; font-weight:800; display:grid; place-items:center; padding:0 4px}
 
+  /* preview */
+  .pvback{position:fixed; inset:0; background:rgba(8,26,17,.55); opacity:0; pointer-events:none; transition:.2s; z-index:88}
+  .pvback.on{opacity:1; pointer-events:auto}
+  .pv{position:fixed; inset-inline:0; bottom:0; z-index:90; background:var(--cream); border-radius:22px 22px 0 0; transform:translateY(102%); transition:transform .26s ease; max-height:88vh; display:flex; flex-direction:column}
+  .pv.on{transform:translateY(0)}
+  .pv-head{display:flex; align-items:center; justify-content:space-between; padding:14px 16px 10px; border-bottom:1px solid var(--line)}
+  .pv-head b{font-size:16px}
+  .pv-body{overflow:auto; padding:12px 16px}
+  .pv-note{margin:0 0 10px; font-size:11.5px; color:#7a5c22; background:#fff8ea; border:1px solid #f0e0c2; border-radius:10px; padding:9px 11px; line-height:1.6}
+  .pv-note b{color:#8a4b0f}
+  .pv pre{margin:0; white-space:pre-wrap; word-break:break-word; font-family:inherit; font-size:12.5px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; color:var(--ink); line-height:1.9}
+  .pv-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; display:grid; grid-template-columns:1fr auto; gap:9px}
+
   /* cart sheet */
   .backdrop{position:fixed; inset:0; background:rgba(8,26,17,.5); opacity:0; pointer-events:none; transition:.2s; z-index:70}
   .backdrop.on{opacity:1; pointer-events:auto}
@@ -210,7 +228,7 @@
 </head>
 <body>
 
-<div class="demo">نسخة تجريبية للمعاينة — بيانات المحل من قوائمه المنشورة على الإنترنت · <b>آخر قائمة أسعار: ١٥ نوفمبر ٢٠٢٦</b></div>
+<div class="demo" role="note"><b>نسخة تجريبية غير رسمية</b> — صفحة عرض أُعدّت لتقديم الخدمة للمحل، ومش الموقع الرسمي لـ «فروت سلاط». الطلبات من هنا مش هتتنفّذ.<span class="dsub">بيانات المحل من قوائمه المنشورة على الإنترنت · آخر قائمة أسعار: <b>١٥ نوفمبر ٢٠٢٦</b></span></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -219,7 +237,7 @@
       <div><b>فروت سلاط</b><span>خضار وفاكهة · بني سويف</span></div>
     </a>
     <div class="top-actions">
-      <a class="pill" href="https://wa.me/201212782800" target="_blank" rel="noopener"><span class="waico"></span>اطلب</a>
+      <a class="pill" href="#" data-order="1"><span class="waico"></span>اطلب</a>
       <button class="icon-btn" id="cartTop" aria-label="السلة"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.5 10.4a2 2 0 0 0 2 1.5h7.1a2 2 0 0 0 2-1.5L20.5 8H6.2"/><circle cx="10" cy="19.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="17.3" cy="19.2" r="1.3" fill="currentColor" stroke="none"/></svg><span class="count" id="countTop" hidden>0</span></button>
     </div>
   </div>
@@ -235,7 +253,7 @@
         <h1>خضار وفاكهة <em>نمرة ١</em><br>كأنك منقيها بنفسك</h1>
         <p>بنختار لك الواحدة بالواحدة، وبنوضّبها ونقطّعها قبل ما توصلك. توصيل لكل بني سويف بـ ٢٥ جنيه.</p>
         <div class="hero-cta">
-          <a class="btn btn-wa" href="https://wa.me/201212782800?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%81%D8%B1%D9%88%D8%AA%20%D8%B3%D9%84%D8%A7%D8%B7" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg> اطلب واتساب</a>
+          <a class="btn btn-wa" href="#" data-order="1"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg> اطلب واتساب</a>
           <a class="btn btn-ghost" href="#shop">شوف القائمة</a>
         </div>
       </div>
@@ -262,7 +280,7 @@
   <section id="shop">
     <div class="head">
       <div><h2>قائمة الأسعار</h2><p id="listMeta">—</p></div>
-      <a href="https://wa.me/201212782800" target="_blank" rel="noopener">اسأل عن المتاح</a>
+      <a href="https://wa.me/201212782800" target="_blank" rel="noopener" title="يفتح واتساب المحل الحقيقي">اسأل عن المتاح ↗</a>
     </div>
     <div class="toolbar">
       <div class="search">🔍<input id="q" type="search" placeholder="دوّر على صنف… مثال: طماطم، مانجا" aria-label="بحث"></div>
@@ -273,6 +291,7 @@
         <button class="chip" data-cat="prep">خضار متوضّب</button>
       </div>
     </div>
+    <p class="imgnote"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>الصور استرشادية — مولّدة بالحاسوب للعرض فقط، ومش صور فعلية لأصناف المحل.</span></p>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -321,7 +340,7 @@
       <p>رقم واحد للتوصيل والواتساب — خدمة العملاء من الصبح لبالليل.</p>
       <a class="phone" href="tel:01212782800">📞 01212782800</a>
       <div class="contact-cta">
-        <a class="btn btn-wa" href="https://wa.me/201212782800" target="_blank" rel="noopener">واتساب</a>
+        <a class="btn btn-wa" href="https://wa.me/201212782800" target="_blank" rel="noopener">واتساب المحل</a>
         <a class="btn btn-ghost" href="tel:01212782800">اتصال</a>
       </div>
     </div>
@@ -341,6 +360,18 @@
   <a href="#contact"><span class="ico">📞</span>اتصل</a>
 </nav>
 
+<div class="pvback" id="pvBack"></div>
+<aside class="pv" id="pv" role="dialog" aria-label="معاينة الرسالة">
+  <div class="pv-head"><b>معاينة الرسالة</b><button id="pvClose" aria-label="إغلاق">✕</button></div>
+  <div class="pv-body">
+    <p class="pv-note"><b>دي نسخة تجريبية غير رسمية.</b> الزرار اللي تحت هيفتح واتساب المحل الحقيقي على ٠١٢١٢٧٨٢٨٠٠ برسالة جاهزة للمراجعة — مفيش أي طلب بيتبعت لوحده من الصفحة دي.</p>
+    <pre id="pvText"></pre>
+  </div>
+  <div class="pv-foot">
+    <a class="btn btn-wa" id="pvGo" href="https://wa.me/201212782800" target="_blank" rel="noopener">افتح واتساب المحل</a>
+    <button class="btn btn-outline" id="pvCancel" type="button">رجوع</button>
+  </div>
+</aside>
 <div class="backdrop" id="backdrop"></div>
 <aside class="sheet" id="sheet" aria-label="سلة الطلب">
   <div class="sheet-head"><b>سلة الطلب</b><button id="closeSheet" style="font-size:20px">✕</button></div>
@@ -353,7 +384,7 @@
     <div class="sum"><span>الإجمالي</span><span id="subtotal">٠ ج</span></div>
     <div class="sum"><span>التوصيل</span><span id="feeLine">٢٥ ج</span></div>
     <div class="sum total"><span>المطلوب</span><span id="total">٢٥ ج</span></div>
-    <a class="btn btn-wa" id="waBtn" href="https://wa.me/201212782800" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg> ابعت الطلب على واتساب</a>
+    <button class="btn btn-wa" id="waBtn" type="button"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg> مراجعة الطلب وإرساله واتساب</button>
   </div>
 </aside>
 
@@ -486,6 +517,7 @@ const OFFERS = [
 
 // ---------- state ----------
 let cart = {};
+let orderMsg = "";
 let zone = 25;
 let activeCat = "all";
 let query = "";
@@ -583,7 +615,7 @@ function renderCart(){
     `المطلوب: ${sub + zone} ج`
   ].join("\n");
 
-  document.getElementById("waBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  orderMsg = msg;
   document.querySelectorAll(".zbtn").forEach(b => b.classList.toggle("on", Number(b.dataset.zone) === zone));
   save();
 }
@@ -641,6 +673,25 @@ const sheet = document.getElementById("sheet"), backdrop = document.getElementBy
 function openCart(){ sheet.classList.add("on"); backdrop.classList.add("on"); }
 function closeCart(){ sheet.classList.remove("on"); backdrop.classList.remove("on"); }
 ["cartTop","cartBottom"].forEach(id => document.getElementById(id).addEventListener("click", openCart));
+
+const pv = document.getElementById("pv"), pvBack = document.getElementById("pvBack");
+function openPreview(msg){
+  document.getElementById("pvText").textContent = msg;
+  document.getElementById("pvGo").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  pv.classList.add("on"); pvBack.classList.add("on");
+}
+function closePreview(){ pv.classList.remove("on"); pvBack.classList.remove("on"); }
+document.getElementById("pvClose").addEventListener("click", closePreview);
+document.getElementById("pvCancel").addEventListener("click", closePreview);
+pvBack.addEventListener("click", closePreview);
+document.querySelectorAll("[data-order]").forEach(el => el.addEventListener("click", e => {
+  e.preventDefault();
+  openPreview("السلام عليكم، عايز أطلب من فروت سلاط.\n(الرسالة دي من نسخة العرض التجريبية)");
+}));
+document.getElementById("waBtn").addEventListener("click", () => {
+  closeCart();
+  openPreview(orderMsg || "السلام عليكم، عايز أطلب من فروت سلاط.");
+});
 document.getElementById("closeSheet").addEventListener("click", closeCart);
 backdrop.addEventListener("click", closeCart);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeCart(); });
